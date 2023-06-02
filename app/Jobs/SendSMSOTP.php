@@ -35,20 +35,19 @@ class SendSMSOTP implements ShouldQueue
      * Execute the job.
      *
      * @return void
-     * @throws \GuzzleHttp\Exception\GuzzleException
      */
 
     public function handle()
     {
-        $message = "You Sign Offs OTP is {$this->otp} OTP will expire in 30 minutes. For security reasons, please do not share the OTP with anyone.";
+        $message = "Your " . config('app.name') . " OTP is {$this->otp} OTP will expire in 30 minutes. For security reasons, please do not share the OTP with anyone.";
         if (config('mail.default') !== "log")
         {
-            $response = Http::post("192.168.1.182:10062/v1/notifications", [
+            $response = Http::post(config('application.sms'), [
                 "type" => "sms",
-                "service"=>  "sign-offs",
+                "service"=>  config('app.name'),
                 "sender"=>  "STEWARD",
                 "recipients"=>  [$this->phone],
-                "subject"=>  "Sign Offs",
+                "subject"=>  config('app.name'),
                 "message"=>  $message
             ]);
             $response->json();

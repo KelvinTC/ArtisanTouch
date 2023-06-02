@@ -160,7 +160,6 @@ Route::middleware('auth')->group(function (){
                 Route::get("/{image}/delete" , [ImageController::class , 'delete']);
             });
         });
-
     });
 
 
