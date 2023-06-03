@@ -46,7 +46,10 @@
                 this.form.submit(this.edit ? `/users/${this.id}/update` : '/users/create').then((response) => {
                     window.alerts.success(response).then((response) => {
                         if (!this.edit)
+                        {
+                            console.log(response.data.body);
                             this.$router.push(`/users/${response.data.body.model.id}/view`);
+                        }
                     });
                 }).catch((error) => {
                 }).finally(() => {
@@ -56,7 +59,7 @@
     }
 </script>
 <template>
-    <div class="row">
+    <form @submit.prevent="create" class="row">
         <div class="col-lg-12">
             <div :class="['dimmer' , form.loading ? 'active' : '']">
                 <div class="loader"></div>
@@ -153,6 +156,6 @@
                 </div>
             </div>
         </div>
-    </div>
+    </form>
 
 </template>

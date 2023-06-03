@@ -11,9 +11,9 @@
         data() {
             return {
                 form: new Form({
-                    name: '',
-                    value: '',
-                    description: '',
+                    name: 'dss',
+                    value: 'sss',
+                    description: 'ss',
                 }, {
                 }),
             };
