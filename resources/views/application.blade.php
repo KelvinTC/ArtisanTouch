@@ -57,6 +57,8 @@
                     <i class="mdi mdi-menu"></i>
                 </button>
 
+                <div class="font-weight-bolder">{{ config('app.name')  }}</div>
+
                 <!-- Horizontal Menu Toggle Button -->
                 <button class="navbar-toggle" data-bs-toggle="collapse" data-bs-target="#topnav-menu-content">
                     <div class="lines">
