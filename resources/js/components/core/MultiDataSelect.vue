@@ -8,6 +8,9 @@
         {
             this.data.fetch();
         },
+
+        emits: ['update:modelValue'],
+
         data : function(){
             return {
                 data : new Data({
@@ -56,7 +59,7 @@
                 this.update();
             },
             update : function () {
-                this.$emit('input', this.selected);
+                this.$emit('update:modelValue', this.selected);
             }
         }
     }

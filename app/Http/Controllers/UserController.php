@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\filters\UserFilter;
 use App\Jobs\WelcomeUser;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -55,7 +56,7 @@ class UserController extends Controller
             'password_reset' => now(),
         ]);
 
-        $model->syncRoles($request->get('roles'));
+        $model->roles()->sync($request->get('roles'));
 
         dispatch(new WelcomeUser($model , $request->get('password')));
 
@@ -65,6 +66,7 @@ class UserController extends Controller
 
     public function update(Request $request , User $model)
     {
+
         $request->validate([
             'name' => ['required'],
             'phone' => ['required'],
@@ -80,7 +82,9 @@ class UserController extends Controller
             'two_factor' => $request->get('two_factor'),
         ]);
 
-        $model->syncRoles($request->get('roles'));
+
+        $model->roles()->sync($request->get('roles'));
+
         return api()->data('model', $model)->build('User was updated successfully');
 
     }
