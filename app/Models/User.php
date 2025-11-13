@@ -63,6 +63,11 @@ class User extends Authenticatable implements \OwenIt\Auditing\Contracts\Auditab
         'last_login',
         'password_last_changed',
         'password',
+        'role',
+        'city',
+        'state',
+        'country',
+        'is_activated',
     ];
 
     /**
@@ -117,4 +122,110 @@ class User extends Authenticatable implements \OwenIt\Auditing\Contracts\Auditab
     {
         return $this->hasMany(PasswordHistory::class , 'user_id' , 'id');
     }
+
+    public function artisanProfile()
+    {
+        return $this->hasOne(ArtisanProfile::class);
+    }
+
+    public function clientProfile()
+    {
+        return $this->hasOne(ClientProfile::class);
+    }
+
+    public function subscriptions()
+    {
+        return $this->hasMany(Subscription::class);
+    }
+
+    public function clientOrders()
+    {
+        return $this->hasMany(Order::class, 'client_id');
+    }
+
+    public function artisanOrders()
+    {
+        return $this->hasMany(Order::class, 'artisan_id');
+    }
+
+    public function orders()
+    {
+        // Dynamic relationship based on user role
+        if ($this->role === 'client') {
+            return $this->hasMany(Order::class, 'client_id');
+        } else {
+            return $this->hasMany(Order::class, 'artisan_id');
+        }
+    }
+
+    public function sentMessages()
+    {
+        return $this->hasMany(Message::class, 'sender_id');
+    }
+
+    public function receivedMessages()
+    {
+        return $this->hasMany(Message::class, 'receiver_id');
+    }
+
+    public function messages()
+    {
+        return $this->hasMany(Message::class, 'receiver_id');
+    }
+
+    public function givenReviews()
+    {
+        return $this->hasMany(Review::class, 'reviewer_id');
+    }
+
+    public function receivedReviews()
+    {
+        return $this->hasMany(Review::class, 'artisan_id');
+    }
+
+    public function reviews()
+    {
+        // For artisans, return reviews they received
+        if ($this->role === 'artisan') {
+            return $this->hasMany(Review::class, 'artisan_id');
+        } else {
+            // For clients, return reviews they gave
+            return $this->hasMany(Review::class, 'reviewer_id');
+        }
+    }
+
+    public function portfolioItems()
+    {
+        return $this->hasMany(PortfolioItem::class, 'artisan_id');
+    }
+
+    public function projects()
+    {
+        return $this->hasMany(Project::class, 'client_id');
+    }
+
+    public function clientInvoices()
+    {
+        return $this->hasMany(Invoice::class, 'client_id');
+    }
+
+    public function artisanInvoices()
+    {
+        return $this->hasMany(Invoice::class, 'artisan_id');
+    }
+
+    public function invoices()
+    {
+        if ($this->role === 'client') {
+            return $this->hasMany(Invoice::class, 'client_id');
+        } else {
+            return $this->hasMany(Invoice::class, 'artisan_id');
+        }
+    }
+
+    public function promotions()
+    {
+        return $this->hasMany(Promotion::class, 'artisan_id');
+    }
+
 }

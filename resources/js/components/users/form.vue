@@ -21,6 +21,7 @@
                     phone: '',
                     two_factor: '',
                     password: '',
+                    role: '',
                     roles: [],
                 }, {
                     roles : [],
@@ -64,9 +65,15 @@
             <div :class="['dimmer' , form.loading ? 'active' : '']">
                 <div class="loader"></div>
                 <div class="dimmer-content">
-                    <div class="">
-                        <div class="card-body">
-                            <h4 class="mb-3"> {{ this.edit ? 'Edit' : 'Create' }} User</h4>
+                    <div class="admin-page-container">
+                        <div class="card modern-card">
+                            <div class="card-header admin-bg text-white">
+                                <h5 class="mb-0">
+                                    <i :class="['fas', this.edit ? 'fa-user-edit' : 'fa-user-plus', 'me-2']"></i>
+                                    {{ this.edit ? 'Edit' : 'Create' }} User
+                                </h5>
+                            </div>
+                            <div class="card-body">
                             <div class="form-horizontal">
                                 <div class="form-group row mb-3 align-items-center">
                                     <label class="col-lg-3 col-form-label">Name</label>
@@ -131,24 +138,44 @@
                                 </div>
 
                                 <div class="form-group row mb-3 align-items-center">
-                                    <label class="col-lg-3 col-form-label">Roles</label>
+                                    <label class="col-lg-3 col-form-label">Primary Role</label>
                                     <div class="col-lg-9">
-                                        <multi-data-select select="name"  :start="form.storage.roles"  v-model="form.roles" name="Roles" :url="`/roles`" prefix="list">
+                                        <select v-model="form.role" 
+                                               :class="[ 'form-select mw-400' , form.errors.get('role') ? 'is-invalid' : '' ]">
+                                            <option value="">Select Primary Role</option>
+                                            <option value="admin">Admin</option>
+                                            <option value="artisan">Artisan</option>
+                                            <option value="client">Client</option>
+                                        </select>
+                                        <div v-text="form.errors.get('role')" class="invalid-feedback"/>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row mb-3 align-items-center">
+                                    <label class="col-lg-3 col-form-label">Additional Roles</label>
+                                    <div class="col-lg-9">
+                                        <multi-data-select select="name"  :start="form.storage.roles"  v-model="form.roles" name="Additional Roles" :url="`/roles`" prefix="list">
                                             <template #select="{row}">
                                                 <default-select :row="row"/>
                                             </template>
                                         </multi-data-select>
                                         <div v-text="form.errors.get('roles')" class="text-danger font-12"/>
+                                        <small class="form-text text-muted">Optional: Select additional roles for this user</small>
                                     </div>
                                 </div>
 
                                 <div class="form-group mb-0 justify-content-end row">
                                     <div class="col-lg-9">
                                         <button type="submit" @click.prevent="create"
-                                                :class="['btn btn-primary' , form.loading ? 'btn-loading' : '']">{{
-                                            this.edit ? 'Edit' : 'Create' }} User
+                                                class="btn btn-primary" :disabled="form.loading">
+                                            <i :class="['fas', form.loading ? 'fa-spinner fa-spin' : 'fa-user-plus', 'me-2']"></i>
+                                            {{ form.loading ? 'Processing...' : (this.edit ? 'Update User' : 'Create User') }}
                                         </button>
+                                        <router-link to="/users" class="btn btn-secondary ms-3">
+                                            <i class="fas fa-arrow-left me-2"></i>Back to Users
+                                        </router-link>
                                     </div>
+                                </div>
                                 </div>
                             </div>
                         </div>

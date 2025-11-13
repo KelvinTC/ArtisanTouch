@@ -1,8 +1,8 @@
 {
-    "name": "laravel/laravel",
+    "name": "artisantouch/artisantouch",
     "type": "project",
-    "description": "The Laravel Framework.",
-    "keywords": ["framework", "laravel"],
+    "description": "ArtisanTouch - Connecting Artisans with Clients.",
+    "keywords": ["artisan", "marketplace", "laravel"],
     "license": "MIT",
     "require": {
         "php": "^8.1",

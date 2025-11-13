@@ -8,11 +8,13 @@
 <template>
     <page-index url="/system" prefix="list" name="System">
         <template #actions>
-            <router-link to="/system/open/create" class="btn btn-primary ms-2">New System</router-link>
+            <router-link to="/system/open/create" class="btn btn-primary ms-2">
+                <i class="fas fa-cog me-2"></i>New System Config
+            </router-link>
         </template>
         <template #filters="{ filters , data }">
         </template>
-        <template #sort>
+        <template #sort-fields>
             <option value="created_at">Created</option>
             <option value="updated_at">Updated</option>
         </template>
@@ -39,18 +41,20 @@
                 {{ $filters.string_limit( row.description ) }}
             </td>
             <td>
-                <strong>{{ $filters.date_limit(row.updated_at) }}</strong> <br>
+                <strong>{{ $filters.date_limit(row.updated_at) }}</strong>
             </td>
             <td>
-                <strong>{{ $filters.date_limit(row.created_at) }}</strong> <br>
+                <strong>{{ $filters.date_limit(row.created_at) }}</strong>
             </td>
-            <td>
-                <router-link :to="`/system/${row.id}/edit`" class="action-icon text-primary me-2">
-                    <i class="mdi mdi-square-edit-outline mdi-24px"/>
-                </router-link>
-                <router-link :to="`/system/${row.id}/view`" class="action-icon text-primary">
-                    <i class="mdi mdi-eye mdi-24px"/>
-                </router-link>
+            <td class="text-center">
+                <div class="action-buttons-group">
+                    <router-link :to="`/system/${row.id}/view`" class="action-icon" title="View Configuration">
+                        <i class="fas fa-eye"></i>
+                    </router-link>
+                    <router-link :to="`/system/${row.id}/edit`" class="action-icon" title="Edit Configuration">
+                        <i class="fas fa-edit"></i>
+                    </router-link>
+                </div>
             </td>
         </template>
     </page-index>

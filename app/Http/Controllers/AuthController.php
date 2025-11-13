@@ -19,6 +19,40 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
+    public function registerView()
+    {
+        return view('auth.register');
+    }
+
+    public function register(Request $request)
+    {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'role' => ['required', 'in:artisan,client']
+        ]);
+
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'role' => $request->role,
+            'is_activated' => true,
+            'password_reset' => null,
+            'password_last_changed' => now(),
+            'password_expiry_days' => 999, // Set high value to prevent immediate password expiry
+            'two_factor' => 'disabled',
+            'status' => 1,
+            'login_attempts' => 0,
+            'reset_attempts' => 0,
+            'otp_login_email' => false,
+            'otp_login_sms' => false
+        ]);
+
+        return api()->success(true)->build('Registration successful! Please login to continue.');
+    }
+
     /**
      * @param Request $request
      * @return JsonResponse
@@ -72,7 +106,7 @@ class AuthController extends Controller
                             'otp_expiry' => now()->addMinutes(30)
                         ]);
 
-                        return api()->build($message);
+                        return api()->data('requires_otp', true)->build($message);
 
                     } else {
 
@@ -80,8 +114,12 @@ class AuthController extends Controller
                             'last_login' =>  now()
                         ]);
 
-                        Auth::loginUsingId($user->id);
-                        return api()->data('login', true)->build('Welcome Back , ' . $user->full_name);
+                        Auth::login($user, true); // Remember the user
+                        
+                        // Force session regeneration to prevent issues
+                        request()->session()->regenerate();
+                        
+                        return api()->data('login', true)->data('role', $user->role)->build('Welcome Back , ' . $user->name);
                     }
 
                 }
@@ -125,7 +163,7 @@ class AuthController extends Controller
                         ]);
 
                         Auth::loginUsingId($user->id);
-                        return api()->success(true)->build('Welcome Back , ' . $user->full_name);
+                        return api()->success(true)->data('role', $user->role)->build('Welcome Back , ' . $user->full_name);
                     }
 
                     return validation_error('otp', 'OTP expired , request new OTP');

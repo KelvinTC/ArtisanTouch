@@ -707,7 +707,7 @@ div.disabled {
   position: absolute;
   top: 4px;
   left: -6px;
-  background-color: #fff;
+  background-color: #5865F2;
   width: 11px;
   height: 11px;
   border: 3px solid #8c0091;
@@ -782,4 +782,370 @@ div.disabled {
   vertical-align: baseline;
   border-radius: 0.25rem;
   transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+/* ===== BEAUTIFUL AUTH PAGES STYLES ===== */
+
+/* Auth Background */
+.authentication-bg {
+  background: linear-gradient(135deg, #4a5568 0%, #2d3748 30%, #553c9a 70%, #6b46c1 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.authentication-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.1) 100%),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.03" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,133.3C672,139,768,181,864,186.7C960,192,1056,160,1152,133.3C1248,107,1344,85,1392,74.7L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') bottom center/cover no-repeat;
+}
+
+/* Floating animation for auth cards */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Auth Container */
+.account-pages {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px 0;
+}
+
+/* Auth Card Styling */
+.account-pages .card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  animation: float 6s ease-in-out infinite;
+  transition: all 0.3s ease;
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+.account-pages .card:hover {
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+  transform: translateY(-5px);
+}
+
+/* Card Header */
+.account-pages .card-header {
+  background: linear-gradient(135deg, #dc7633 0%, #8e44ad 100%);
+  border: none;
+  padding: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.account-pages .card-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,208C672,213,768,203,864,181.3C960,160,1056,128,1152,128C1248,128,1344,160,1392,176L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') center/cover;
+}
+
+.account-pages .card-header img {
+  transition: transform 0.3s ease;
+  max-height: 60px;
+  width: auto;
+}
+
+.account-pages .card-header:hover img {
+  transform: scale(1.1);
+}
+
+/* Card Body */
+.account-pages .card-body {
+  padding: 40px;
+  position: relative;
+}
+
+/* Auth Title and Description */
+.account-pages h4 {
+  color: #2c3e50;
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-size: 1.75rem;
+}
+
+.account-pages .text-muted {
+  color: #6c757d !important;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Form Styling */
+.account-pages .form-group {
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.account-pages .form-group label {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.account-pages .form-control {
+  border: 2px solid #e3e6f0;
+  border-radius: 12px;
+  padding: 15px 20px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.account-pages .form-control:focus {
+  border-color: #f97316;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+.account-pages .form-control.is-invalid {
+  border-color: #e74c3c;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+/* Select Styling */
+.account-pages select.form-control {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f97316' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m1 6 7 7 7-7'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 16px 12px;
+  padding-right: 45px;
+}
+
+/* Button Styling */
+.account-pages .btn-primary {
+  background: linear-gradient(135deg, #dc7633 0%, #8e44ad 100%);
+  border: none;
+  padding: 15px 30px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(220, 118, 51, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.account-pages .btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.account-pages .btn-primary:hover::before {
+  left: 100%;
+}
+
+.account-pages .btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(220, 118, 51, 0.4);
+  background: linear-gradient(135deg, #ca6f1e 0%, #7d3c98 100%);
+}
+
+.account-pages .btn-primary:active {
+  transform: translateY(-1px);
+}
+
+.account-pages .btn-primary.btn-loading {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* Link Styling */
+.account-pages a {
+  color: #f97316;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.account-pages a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: #f97316;
+  transition: width 0.3s ease;
+}
+
+.account-pages a:hover::after {
+  width: 100%;
+}
+
+.account-pages a:hover {
+  color: #a855f7;
+  transform: translateY(-1px);
+}
+
+/* Alert Styling */
+.account-pages .alert {
+  border: none;
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.account-pages .alert-primary {
+  background: linear-gradient(135deg, #f97316 0%, #a855f7 100%);
+  color: #fff;
+}
+
+.account-pages .alert-success {
+  background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+  color: #fff;
+}
+
+/* Invalid Feedback */
+.account-pages .invalid-feedback {
+  display: block;
+  color: #e74c3c;
+  font-size: 0.875rem;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+/* Footer */
+.footer-alt {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .account-pages .card {
+    margin: 20px 15px;
+    border-radius: 15px;
+  }
+  
+  .account-pages .card-body {
+    padding: 30px 25px;
+  }
+  
+  .account-pages .card-header {
+    padding: 25px;
+  }
+  
+  .account-pages h4 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .account-pages .card-body {
+    padding: 25px 20px;
+  }
+  
+  .account-pages .form-control {
+    padding: 12px 15px;
+    font-size: 0.95rem;
+  }
+  
+  .account-pages .btn-primary {
+    padding: 12px 25px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Smooth page transitions */
+.account-pages .card {
+  animation: slideInUp 0.6s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Loading state enhancements */
+.account-pages .btn-loading:after {
+  border-color: rgba(255, 255, 255, 0.8);
+  border-right-color: transparent !important;
+  border-top-color: transparent !important;
+}
+
+/* Focus states for accessibility */
+.account-pages .btn-primary:focus,
+.account-pages .form-control:focus,
+.account-pages a:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+}
+
+/* Registration page specific styles */
+.account-pages .registration-form select.form-control option {
+  padding: 10px;
+}
+
+/* Enhanced form validation */
+.account-pages .form-group.has-success .form-control {
+  border-color: #27ae60;
+  box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+}
+
+.account-pages .form-group.has-success::after {
+  content: '✓';
+  position: absolute;
+  right: 15px;
+  top: 38px;
+  color: #27ae60;
+  font-weight: bold;
 }

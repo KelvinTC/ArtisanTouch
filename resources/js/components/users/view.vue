@@ -35,76 +35,96 @@
     <div :class="['dimmer' , loading ? 'active' : '']">
         <div class="loader"></div>
         <div class="dimmer-content">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="ribbon-box ">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center mb-3 flex-wrap">
-                                <h4 class="header-title m-0 flex-fill">User Information</h4>
-                                <div class="">
-                                    <button @click="action('reset')" type="button" class="btn btn-light m-1">
-                                        <i class="mdi mdi-lightbulb-outline mr-1"></i> Reset
-                                    </button>
-                                    <button v-if="!model.status" @click="action('activate')" type="button" class="btn btn-light m-1">
-                                        <i class="mdi mdi-lightbulb-outline mr-1"></i> Activate
-                                    </button>
-                                    <button v-if="model.status" @click="action('deactivate')"  type="button" class="btn btn-light m-1">
-                                        <i class="mdi mdi-lightbulb-off-outline mr-1"></i> De-Activate
-                                    </button>
-
-                                    <button @click="init"  type="button" class="btn btn-light m-1">
-                                        <i class="mdi mdi-refresh mr-1"></i> Refresh
-                                    </button>
-
+            <div class="user-view-container">
+                <div class="user-info-header">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <h4 class="mb-0">
+                            <i class="fas fa-user-circle me-2 text-primary"></i>
+                            {{ model.name }} {{ model.last_name }}
+                        </h4>
+                        <div class="user-actions">
+                            <button @click="action('reset')" type="button" class="btn btn-outline-warning btn-sm me-2">
+                                <i class="fas fa-redo me-1"></i> Reset
+                            </button>
+                            <button v-if="!model.status" @click="action('activate')" type="button" class="btn btn-outline-success btn-sm me-2">
+                                <i class="fas fa-toggle-on me-1"></i> Activate
+                            </button>
+                            <button v-if="model.status" @click="action('deactivate')" type="button" class="btn btn-outline-danger btn-sm me-2">
+                                <i class="fas fa-toggle-off me-1"></i> Deactivate
+                            </button>
+                            <button @click="init" type="button" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-sync-alt me-1"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="user-info-grid">
+                    <div class="user-info-card">
+                        <div class="info-section">
+                            <h6 class="section-title">
+                                <i class="fas fa-user me-2"></i>Personal Information
+                            </h6>
+                            <div class="info-items">
+                                <div class="info-item">
+                                    <label>Full Name:</label>
+                                    <span>{{ model.name }} {{ model.last_name }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Email Address:</label>
+                                    <span>{{ model.email }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Phone Number:</label>
+                                    <span>{{ model.phone || 'Not provided' }}</span>
                                 </div>
                             </div>
-                            <div class="text-left">
-                                <p>
-                                    <strong class="me-2">Name :</strong>
-                                    <span>{{ model.name }}</span>
-                                </p>
-                                <p>
-                                    <strong class="me-2">Last Name :</strong>
-                                    <span>{{ model.last_name }}</span>
-                                </p>
-                                <p>
-                                    <strong class="me-2">Phone Number :</strong>
-                                    <span>{{ model.phone }}</span>
-                                </p>
+                        </div>
 
-                                <p>
-                                    <strong class="me-2">2 Factor :</strong>
-                                    <span>{{ model.two_factor }}</span>
-                                </p>
+                        <div class="info-section">
+                            <h6 class="section-title">
+                                <i class="fas fa-cog me-2"></i>Account Settings
+                            </h6>
+                            <div class="info-items">
+                                <div class="info-item">
+                                    <label>Two Factor Authentication:</label>
+                                    <span :class="['badge', model.two_factor === 'enabled' ? 'badge-success' : 'badge-secondary']">
+                                        {{ model.two_factor || 'Disabled' }}
+                                    </span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Account Status:</label>
+                                    <span :class="['badge', model.status ? 'badge-success' : 'badge-danger']">
+                                        {{ model.status ? 'Active' : 'Inactive' }}
+                                    </span>
+                                </div>
+                                <div class="info-item" v-if="model.roles && model.roles.length">
+                                    <label>Roles:</label>
+                                    <div>
+                                        <span class="badge badge-info me-1" v-for="role in model.roles" :key="role.id">
+                                            {{ role.name }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-
-                                <p>
-                                    <strong class="me-2">Email :</strong>
-                                    <span>{{ model.email }}</span>
-                                </p>
-
-                                <p v-if="model.roles">
-                                    <strong class="me-2">Roles :</strong>
-                                    <span class="me-2 badge badge-light px-2 font-14 py-2" v-for="role in model.roles">{{ role.name }}</span>
-                                </p>
-
-                                <p>
-                                    <strong class="me-2">Status :</strong>
-                                    <i :class="['mdi mdi-square' , model.status ? 'text-success' : 'text-danger']"></i>
-                                </p>
-                                <p>
-                                    <strong class="me-2">Created :</strong>
-                                    <span>{{ $filters.date_limit(model.created_at)  }}</span>
-                                </p>
-                                <p>
-                                    <strong class="me-2">Update :</strong>
+                        <div class="info-section">
+                            <h6 class="section-title">
+                                <i class="fas fa-clock me-2"></i>Timestamps
+                            </h6>
+                            <div class="info-items">
+                                <div class="info-item">
+                                    <label>Created:</label>
+                                    <span>{{ $filters.date_limit(model.created_at) }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Last Updated:</label>
                                     <span>{{ $filters.date_limit(model.updated_at) }}</span>
-                                </p>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>

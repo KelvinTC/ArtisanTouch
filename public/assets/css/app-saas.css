@@ -281,17 +281,7 @@ html[data-bs-theme=dark][data-topbar-color=dark] {
 @media (prefers-reduced-motion: no-preference) {
   :root {
     scroll-behavior: smooth;
-  }
-}
 
-body {
-  margin: 0;
-  font-family: var(--ct-body-font-family);
-  font-size: var(--ct-body-font-size);
-  font-weight: var(--ct-body-font-weight);
-  line-height: var(--ct-body-line-height);
-  color: var(--ct-body-color);
-  text-align: var(--ct-body-text-align);
   background-color: var(--ct-body-bg);
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);

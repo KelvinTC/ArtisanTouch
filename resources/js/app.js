@@ -2,6 +2,7 @@ import './core/bootstrap';
 import './core/alerts';
 import './core/helpers';
 import '../css/app.css';
+import '../css/theme.css';
 
 import { createApp } from 'vue';
 import router from './core/routes';
@@ -19,7 +20,43 @@ const app = createApp({
     methods : {
         logout : function ()
         {
-            document.getElementById('logout-form').submit();
+            const logoutForm = document.getElementById('logout-form');
+            if (logoutForm) {
+                logoutForm.submit();
+            } else {
+                // Fallback: redirect to logout URL directly
+                window.location.href = '/logout';
+            }
+        },
+
+        goHome : function(event)
+        {
+            if (event) {
+                event.preventDefault();
+            }
+            
+            // Smart home navigation based on user state and current location
+            if (window.user && window.user.role) {
+                // User is authenticated
+                const currentPath = this.$route ? this.$route.path : window.location.pathname;
+                
+                if (currentPath === '/dashboard') {
+                    // Already on dashboard, go to landing page to see the public site
+                    this.$router.push('/').catch(() => {
+                        window.location.href = '/';
+                    });
+                } else {
+                    // Not on dashboard, go to dashboard
+                    this.$router.push('/dashboard').catch(() => {
+                        window.location.href = '/dashboard';
+                    });
+                }
+            } else {
+                // User not authenticated, go to landing page
+                this.$router.push('/').catch(() => {
+                    window.location.href = '/';
+                });
+            }
         },
 
         openSideMenu : function ()
@@ -74,6 +111,9 @@ app.use(router);
 import Login from './components/auth/Login.vue';
 app.component('login-form', Login);
 
+import Registration from './components/auth/Registration.vue';
+app.component('registration-form', Registration);
+
 import Reset from './components/auth/Reset.vue';
 app.component('reset-form', Reset);
 
@@ -108,3 +148,11 @@ app.config.globalProperties.$filters = {
 
 // Mount Application
 app.mount('#app');
+
+// Redirect authenticated users from root to dashboard
+if (window.location.pathname === '/' && window.user && window.user.role) {
+    console.log('Authenticated user on root path, redirecting to dashboard');
+    setTimeout(() => {
+        window.location.href = '/dashboard';
+    }, 100);
+}

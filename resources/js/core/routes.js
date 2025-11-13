@@ -6,11 +6,116 @@ import { createRouter , createWebHashHistory } from "vue-router";
 
 import dashboard from '../components/dashboard/index.vue';
 
+// Artisan Components
+import PortfolioManager from '../components/artisan/PortfolioManager.vue';
+import OrderManager from '../components/artisan/OrderManager.vue';
+import MessagingSystem from '../components/artisan/MessagingSystem.vue';
+import AnalyticsDashboard from '../components/artisan/AnalyticsDashboard.vue';
+import ArtisanDiscovery from '../components/artisan/ArtisanDiscovery.vue';
+
+// Client Components
+import BrowsePortfolio from '../components/client/BrowsePortfolio.vue';
+import StartProject from '../components/client/StartProject.vue';
+
+// Public Components
+import ArtisanLanding from '../components/public/ArtisanLanding.vue';
+
+// Route guard to check user role
+function requireRole(allowedRoles) {
+    return (to, from, next) => {
+        if (!window.user) {
+            // User not authenticated, redirect to login
+            window.location.href = '/login';
+            return;
+        }
+
+        const userRole = window.user.role;
+        
+        if (allowedRoles.includes(userRole)) {
+            next(); // User has required role, allow access
+        } else {
+            // User doesn't have required role, redirect to appropriate dashboard
+            switch (userRole) {
+                case 'admin':
+                    next('/');
+                    break;
+                case 'artisan':
+                    next('/');
+                    break;
+                case 'client':
+                    next('/');
+                    break;
+                default:
+                    window.location.href = '/login';
+            }
+        }
+    };
+}
+
 let routes = [
 
     {
         path : '/',
+        component: ArtisanLanding,
+        meta: { requiresAuth: false }
+    },
+
+    {
+        path : '/dashboard',
         component: dashboard,
+        meta: { requiresAuth: true }
+    },
+
+    // Artisan Routes
+    {
+        path: '/portfolio',
+        component: PortfolioManager,
+        beforeEnter: requireRole(['artisan']),
+        meta: { requiresRole: ['artisan'] }
+    },
+    {
+        path: '/orders',
+        component: OrderManager,
+        beforeEnter: requireRole(['artisan']),
+        meta: { requiresRole: ['artisan'] }
+    },
+    {
+        path: '/messages',
+        component: MessagingSystem,
+        beforeEnter: requireRole(['artisan', 'client']),
+        meta: { requiresRole: ['artisan', 'client'] }
+    },
+    {
+        path: '/artisan/analytics',
+        component: AnalyticsDashboard,
+        beforeEnter: requireRole(['artisan']),
+        meta: { requiresRole: ['artisan'] }
+    },
+    {
+        path: '/discover',
+        component: ArtisanDiscovery,
+        // No auth required - public discovery page
+        meta: { requiresAuth: false }
+    },
+    {
+        path: '/landing',
+        component: ArtisanLanding,
+        // Public landing page - no auth required
+        meta: { requiresAuth: false }
+    },
+
+    // Client Routes
+    {
+        path: '/browse-portfolio',
+        component: BrowsePortfolio,
+        beforeEnter: requireRole(['client']),
+        meta: { requiresRole: ['client'] }
+    },
+    {
+        path: '/projects/create',
+        component: StartProject,
+        beforeEnter: requireRole(['client']),
+        meta: { requiresRole: ['client'] }
     },
 
 ];
@@ -36,11 +141,15 @@ routes = routes.concat([
     {
         path : '/users',
         component: UsersIndex,
+        beforeEnter: requireRole(['admin']),
+        meta: { requiresRole: ['admin'] }
     },
 
     {
         path: '/users/:id/create',
         component: UsersOpen,
+        beforeEnter: requireRole(['admin']),
+        meta: { requiresRole: ['admin'] },
         children: [
 
             {
@@ -95,11 +204,15 @@ routes = routes.concat([
     {
         path : '/system',
         component: SystemIndex,
+        beforeEnter: requireRole(['admin']),
+        meta: { requiresRole: ['admin'] }
     },
 
     {
         path: '/system/:id/create',
         component: SystemOpen,
+        beforeEnter: requireRole(['admin']),
+        meta: { requiresRole: ['admin'] },
         children: [
 
             {
@@ -210,6 +323,36 @@ routes = routes.concat([
 const router = createRouter({
     history: createWebHashHistory(),
     routes: routes
+});
+
+// Global router guard
+router.beforeEach((to, from, next) => {
+    // Check if route requires authentication
+    if (to.meta.requiresAuth || to.meta.requiresRole) {
+        if (!window.user) {
+            // User not authenticated
+            window.location.href = '/login';
+            return;
+        }
+
+        // Check specific role requirements
+        if (to.meta.requiresRole) {
+            const userRole = window.user.role;
+            if (!to.meta.requiresRole.includes(userRole)) {
+                // User doesn't have required role, redirect to dashboard
+                next('/dashboard');
+                return;
+            }
+        }
+    }
+
+    // Redirect authenticated users from landing page to dashboard
+    if (to.path === '/' && window.user && window.user.role) {
+        next('/dashboard');
+        return;
+    }
+
+    next(); // Continue to route
 });
 
 export default router;

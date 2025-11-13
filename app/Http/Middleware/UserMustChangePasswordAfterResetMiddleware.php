@@ -22,9 +22,12 @@ class UserMustChangePasswordAfterResetMiddleware
         /** @var User $user */
         $user = auth()->user();
 
-        $diff_days = Carbon::today()->diffInDays($user->password_last_changed);
+        $diff_days = 0;
+        if ($user->password_last_changed) {
+            $diff_days = Carbon::today()->diffInDays($user->password_last_changed);
+        }
 
-        if ($user->password_reset || $diff_days >= $user->password_expiry_days)
+        if ($user->password_reset || ($user->password_expiry_days && $diff_days >= $user->password_expiry_days))
         {
             return redirect('/password/change');
         }

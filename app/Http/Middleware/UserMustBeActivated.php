@@ -17,7 +17,8 @@ class UserMustBeActivated
      */
     public function handle($request, Closure $next)
     {
-        if (!auth()->user()->status)
+        $user = auth()->user();
+        if (!$user || !$user->status)
         {
             Auth::logout();
             $request->session()->invalidate();

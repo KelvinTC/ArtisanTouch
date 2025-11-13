@@ -1,234 +1,140 @@
 <!DOCTYPE html>
-<html lang="en" data-menu-color="light">
-
+<html lang="en">
 <head>
-    <meta charset="utf-8"/>
-    <title>{{ config('app.name')  }}</title>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="Steward Bank" name="author"/>
+    <title>{{ config('app.name') }} - Dashboard</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @isset($user)
     <meta name="user" content="{{ json_encode($user) }}">
-
-
-    <!-- Theme Defaults -->
-    <link rel="shortcut icon" href="{{ asset('images/favicon_0.png') }}">
-    <script src="{{ asset('assets/js/hyper-config.js') }}"></script>
-    <link href="{{ asset('assets/css/app-saas.min.css') }}" rel="stylesheet" type="text/css" id="app-style"/>
-    <link href="{{ asset('assets/css/icons.min.css') }}" rel="stylesheet" type="text/css"/>
-
-    <!-- App Scripts -->
-    @vite(['resources/sass/app.scss', 'resources/js/app.js'])
-
+    @endisset
+    
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f3ff;
+        }
+        
+        /* Mobile responsiveness for header */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 10px !important;
+            }
+            
+            header h1 {
+                font-size: 1.5rem !important;
+                margin: 0 !important;
+            }
+            
+            header p {
+                font-size: 0.9rem !important;
+                margin: 5px 0 0 0 !important;
+            }
+            
+            .header-user-menu {
+                position: static !important;
+                display: flex !important;
+                justify-content: center !important;
+                margin-top: 15px !important;
+            }
+            
+            .header-user-menu > div {
+                padding: 6px 12px !important;
+                font-size: 0.9rem !important;
+            }
+            
+            .header-title-section {
+                text-align: center !important;
+                margin-bottom: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.3rem !important;
+            }
+            
+            header h1 i {
+                margin-right: 8px !important;
+            }
+            
+            .header-user-menu > div {
+                padding: 5px 10px !important;
+                font-size: 0.8rem !important;
+            }
+        }
+    </style>
 </head>
-
-
 <body>
-<!-- Begin page -->
-<div id="app" class="wrapper">
-    <div class="navbar-custom">
-        <div class="topbar container-fluid">
-            <div class="d-flex align-items-center gap-lg-2 gap-1">
-
-                <!-- Topbar Brand Logo -->
-                <div class="logo-topbar">
-                    <!-- Logo light -->
-                    <a href="/" class="logo-light">
-                        <span class="logo-lg">
-                            <img src="{{ asset('/images/steward-logo.png') }}" alt="logo">
-                        </span>
-                        <span class="logo-sm">
-                            <img src="{{ asset('/images/steward-logo.png') }}" alt="small logo">
-                        </span>
-                    </a>
-
-                    <!-- Logo Dark -->
-                    <a href="/" class="logo-dark">
-                        <span class="logo-lg">
-                            <img src="{{ asset('/images/steward-logo.png') }}" alt="dark logo">
-                        </span>
-                        <span class="logo-sm">
-                            <img src="{{ asset('/images/steward-logo.png') }}" alt="small logo">
-                        </span>
-                    </a>
-                </div>
-
-                <!-- Sidebar Menu Toggle Button -->
-                <button @click.prevent="openSideMenu" class="button-toggle-menu">
-                    <i class="mdi mdi-menu"></i>
-                </button>
-
-                <div class="font-weight-bolder">{{ config('app.name')  }}</div>
-
-                <!-- Horizontal Menu Toggle Button -->
-                <button class="navbar-toggle" data-bs-toggle="collapse" data-bs-target="#topnav-menu-content">
-                    <div class="lines">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                </button>
-            </div>
-
-            <ul class="topbar-menu d-flex align-items-center gap-3">
-
-                <li class="dropdown">
-                    <a class="nav-link dropdown-toggle arrow-none nav-user px-2" data-bs-toggle="dropdown" href="#"
-                       role="button" aria-haspopup="false" aria-expanded="false">
-                            <span class="account-user-avatar">
-                                <img src="{{ asset('images/hiclipart.com.png') }}" alt="user-image" width="32"
-                                     class="rounded-circle">
-                            </span>
-                        <span class="d-lg-flex flex-column gap-1 d-none">
-                            <h5 class="my-0">{{ \Illuminate\Support\Str::limit(auth()->user()->name .' '. auth()->user()->last_name, 20 , '...')  }}</h5>
-                            <h6 class="my-0 fw-normal">{{ \Illuminate\Support\Str::limit( auth()->user()->email, 10 , '...')  }}</h6>
-                        </span>
-                    </a>
-                    <div class="dropdown-menu dropdown-menu-end dropdown-menu-animated profile-dropdown">
-
-                        <!-- item-->
-                        <router-link to="/profile" class="dropdown-item">
-                            <i class="mdi mdi-account-edit me-1"></i>
-                            <span>Settings</span>
-                        </router-link>
-
-                        <form id="logout-form" action="/logout" method="POST" style="display: none;">
-                            @csrf
-                        </form>
-
-                        <a @click.prevent="logout" href="#" class="dropdown-item">
-                            <i class="mdi mdi-logout me-1"></i>
-                            <span>Logout</span>
+    <div id="app">
+        <!-- Header with user menu -->
+        <header style="background: linear-gradient(180deg, #7e57c2 0%, #5e35b1 100%); color: white; padding: 20px; margin-bottom: 20px; position: relative;">
+            <!-- User menu at top right -->
+            <div class="header-user-menu" style="position: absolute; top: 20px; right: 20px;">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    @isset($user)
+                    <div style="display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.2); padding: 8px 15px; border-radius: 30px;">
+                        <div style="width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); display: flex; align-items: center; justify-content: center; font-weight: 600; color: white;">
+                            {{ strtoupper(substr($user['name'], 0, 1) . substr($user['last_name'] ?? '', 0, 1)) }}
+                        </div>
+                        <span>{{ $user['name'] }}</span>
+                        <a href="#" @click="logout" style="color: white; margin-left: 10px;">
+                            <i class="fas fa-sign-out-alt"></i>
                         </a>
                     </div>
-                </li>
-            </ul>
-        </div>
-    </div>
-    <div class="leftside-menu">
-
-        <!-- Brand Logo Light -->
-        <a href="/" class="logo logo-light">
-            <span class="logo-lg">
-                <img src="{{ asset('/images/steward-logo.png') }}" alt="logo">
-            </span>
-            <span class="logo-sm">
-                <img src="{{ asset('/images/steward-logo.png') }}" alt="small logo">
-            </span>
-        </a>
-
-        <!-- Brand Logo Dark -->
-        <a href="/" class="logo logo-dark">
-            <span class="logo-lg">
-                <img src="{{ asset('/images/steward-logo.png') }}" alt="logo">
-            </span>
-            <span class="logo-sm">
-                <img src="{{ asset('/images/steward-logo.png') }}" alt="small logo">
-            </span>
-        </a>
-
-        <!-- Sidebar Hover Menu Toggle Button -->
-        <div class="button-sm-hover " data-bs-toggle="tooltip" data-bs-placement="right" title="Show Full Sidebar">
-            <i class="ri-checkbox-blank-circle-line align-middle"></i>
-        </div>
-
-        <!-- Full Sidebar Menu Close Button -->
-        <div  @click.prevent="closeSideMenu" class="button-close-fullsidebar ">
-            <i class="ri-close-fill align-middle"></i>
-        </div>
-
-        <!-- Sidebar -left -->
-        <div class="h-100" id="leftside-menu-container" data-simplebar>
-
-            <!--- Sidemenu -->
-            <ul class="side-nav">
-                <li class="side-nav-title">Navigation</li>
-
-                <li class="side-nav-item">
-                    <router-link to="/" class="side-nav-link" active-class="text-primary font-weight-bolder">
-                        <i class="uil-home-alt"></i>
-                        <span> Dashboard </span>
-                    </router-link>
-                </li>
-
-                <li class="side-nav-item">
-                    <router-link to="/users" class="side-nav-link"  active-class="text-primary font-weight-bolder">
-                        <i class="uil-user"></i>
-                        <span> Users </span>
-                    </router-link>
-                </li>
-
-                <li class="side-nav-title side-nav-item mt-2">Reports</li>
-                <li class="side-nav-item">
-                    <router-link to="/timeline" class="side-nav-link" active-class="text-primary font-weight-bolder">
-                        <i class="uil-clock"></i>
-                        <span> Timeline </span>
-                    </router-link>
-                </li>
-                <li class="side-nav-item">
-                    <router-link to="/reports" class="side-nav-link" active-class="text-primary font-weight-bolder">
-                        <i class="uil-chart-line"></i>
-                        <span> Reports </span>
-                    </router-link>
-                </li>
-                <li class="side-nav-item">
-                    <router-link to="/queue" class="side-nav-link" active-class="text-primary font-weight-bolder">
-                        <i class="uil-layer-group"></i>
-                        <span> Queue </span>
-                    </router-link>
-                </li>
-
-                <li class="side-nav-title side-nav-item mt-2">Configuration</li>
-                <li class="side-nav-item">
-                    <router-link to="/system" class="side-nav-link" active-class="text-primary font-weight-bolder">
-                        <i class="uil-spin"></i>
-                        <span> System </span>
-                    </router-link>
-                </li>
-
-                <li class="side-nav-title side-nav-item mt-2">Monitor</li>
-                <li class="side-nav-item">
-                    <a href="/horizon" target="_blank" class="side-nav-link">
-                        <i class="uil-desktop"></i>
-                        <span> Horizon </span>
-                    </a>
-                </li>
-
-                <li class="side-nav-item">
-                    <router-link to="/profile" class="side-nav-link" active-class="text-primary font-weight-bolder">
-                        <i class="uil-user-circle"></i>
-                        <span> My Profile </span>
-                    </router-link>
-                </li>
-
-            </ul>
-            <div class="clearfix"></div>
-        </div>
-    </div>
-    <div class="content-page py-3">
-        <div class="content">
-            <router-view v-slot="{ Component, route }">
-                <transition name="slide-in-left">
-                    <component :is="Component" :key="route.path" />
-                </transition>
-            </router-view>
-        </div>
-        <footer class="footer">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-md-6">
-                        {{ now()->format('Y')  }} ©{{ config('app.name')  }}
-                    </div>
+                    @endisset
                 </div>
             </div>
-        </footer>
-        <!-- end Footer -->
+            
+            <div class="header-title-section" style="text-align: center;">
+                <h1>
+                    <a href="/" @click="goHome" style="color: white; text-decoration: none; display: inline-flex; align-items: center; transition: opacity 0.3s ease;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                        <i class="fas fa-hands" style="color: #26c6da; margin-right: 15px;"></i>{{ config('app.name', 'ArtisanTouch') }}
+                    </a>
+                </h1>
+                <p style="opacity: 0.9;">Connecting Artisans with Clients</p>
+            </div>
+        </header>
+
+        <!-- Vue.js Router View -->
+        <router-view></router-view>
     </div>
-</div>
-<!-- END wrapper -->
 
+    <!-- Logout Form -->
+    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+        @csrf
+    </form>
 
-<script src="{{ asset('assets/js/vendor.min.js') }}"></script>
-<script src="{{ asset('assets/js/app.min.js') }}"></script>
-
+    <!-- Set user data for JavaScript -->
+    <script>
+        // Set user data immediately
+        @isset($user)
+        window.user = @json($user);
+        console.log('User data set from server:', window.user);
+        console.log('User role:', window.user ? window.user.role : 'No role');
+        @else
+        window.user = null;
+        console.log('No user data passed from server');
+        @endisset
+        
+        // Also check for user data in meta tag (fallback)
+        document.addEventListener('DOMContentLoaded', function() {
+            const userMeta = document.querySelector('meta[name="user"]');
+            if (userMeta && userMeta.content && !window.user) {
+                try {
+                    window.user = JSON.parse(userMeta.content);
+                    console.log('User data loaded from meta tag:', window.user);
+                } catch (e) {
+                    console.log('Failed to parse user meta tag:', e);
+                }
+            }
+        });
+    </script>
 </body>
 </html>
